@@ -52,3 +52,7 @@ None are needed. The UMLS and OMIM fields in `config.json` are empty by default.
 - **Agboade Sobowale** ([@a0so99](https://github.com/a0so99))
 
 AnkiMedRef was built together by both authors.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
