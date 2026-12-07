@@ -44,3 +44,7 @@ AnkiMedRef was built together by both authors.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Support
+
+If this saved you time, you can [buy me a coffee ☕](https://ko-fi.com/vishaljjohn). It is always free to use.
