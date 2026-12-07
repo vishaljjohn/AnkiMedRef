@@ -10,28 +10,16 @@ Lookups are tried in this order:
 
 ## Installation
 
-1. **Download the repo.** On GitHub, click **Code → Download ZIP** and extract it, or run:
-   ```bash
-   git clone https://github.com/vishaljjohn/AnkiMedRef.git
-   ```
-2. **Unzip the database.** It's stored compressed because GitHub doesn't allow files over 100 MB. Inside the folder, run:
-   ```bash
-   gunzip -k med_terms.db.gz
-   ```
-   That gives you `med_terms.db` (about 458 MB). On Windows, use 7-Zip, or any tool that opens `.gz` files. The add-on still works without the database, but it only has the built-in dictionaries and online lookups.
-3. **Find your add-ons folder.** In Anki, go to **Tools → Add-ons → View Files**.
-4. **Copy the add-on in.** Copy the whole folder into the add-ons folder, and give it a simple name such as `AnkiMedRef`. These files need to be directly inside it:
-   ```
-   AnkiMedRef/
-   ├── __init__.py
-   ├── formatters.py
-   ├── config.json
-   ├── meta.json
-   ├── med_terms.db
-   └── data/
-   ```
-   You can delete `med_terms.db.gz` once you've unzipped it.
-5. **Restart Anki.**
+**Easiest: AnkiWeb.** In Anki, go to **Tools → Add-ons → Get Add-ons**, paste code `122836299`, and restart Anki.
+
+**Or from GitHub:** download `AnkiMedRef-v….ankiaddon` from the [latest release](https://github.com/vishaljjohn/AnkiMedRef/releases/latest) and double-click it (or use **Tools → Add-ons → Install from file**), then restart Anki.
+
+**Optional offline database (1.2M+ terms, about 5 ms per lookup):** the add-on works without it, using the built-in dictionaries and online lookups.
+1. Download `med_terms.db.zip` from the [latest release](https://github.com/vishaljjohn/AnkiMedRef/releases/latest) and unzip it to get `med_terms.db` (about 458 MB).
+2. In Anki, go to **Tools → Add-ons**, select AnkiMedRef, and click **View Files**.
+3. Put `med_terms.db` in that folder, next to `__init__.py`, and restart Anki.
+
+**Manual install from source:** clone the repo, run `gunzip -k med_terms.db.gz` (the database is stored compressed because GitHub doesn't allow files over 100 MB), and copy the folder into your add-ons folder (**Tools → Add-ons → View Files**) under a simple name such as `AnkiMedRef`.
 
 ## Usage
 

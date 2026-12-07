@@ -1,0 +1,33 @@
+# Publishes a GitHub Release: Actions -> release -> "Run workflow" with a new version (v1.1, ...), or push a version tag.
+# Assets: AnkiMedRef-<version>.ankiaddon (double-click to install in Anki) and med_terms.db.zip (the optional offline
+# database, zipped so Windows can open it without 7-Zip). Download counts are shown on vishaljohn.com.
+name: release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version tag to publish, e.g. v1.1"
+        required: true
+        default: "v1.0"
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build add-on and database zips
+        run: |
+          mkdir -p dist
+          zip -qr "dist/AnkiMedRef-${VERSION}.ankiaddon" __init__.py formatters.py config.json data -x '*__pycache__*' '*.pyc'
+          gunzip -c med_terms.db.gz > med_terms.db
+          zip -q dist/med_terms.db.zip med_terms.db
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$VERSION" dist/* --title "AnkiMedRef $VERSION" --notes-file .github/release-notes.md --target "$GITHUB_SHA"
